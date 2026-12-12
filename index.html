@@ -14,7 +14,7 @@
 @font-face{font-family:"New Black";src:url(assets/fonts/NewBlack-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   color-scheme:light;
-  --verde:#AFC29C;--branco:#F6E8CE;--preto:#203431;--cinza:#4c5a55;--ice:#91B0A9;--peach:#E0AAA4;--vinho:#3E5573;
+  --verde:#AFC29C;--branco:#F6E8CE;--preto:#203431;--cinza:#4c5a55;--ice:#91B0A9;--peach:#E0AAA4;--vinho:#2F4360;
   --tit:"New Black","Outfit",system-ui,sans-serif;--lex:"Lexend",system-ui,sans-serif;
   --w:1180px;--pad:clamp(18px,4vw,40px);--r:22px;
 }
@@ -32,7 +32,7 @@ p{margin:0;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:500 14px var(--lex);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.cheio{background:var(--vinho);color:var(--branco)}
-.btn.cheio:hover{background:#33475F}
+.btn.cheio:hover{background:#25364E}
 .btn.linha{box-shadow:inset 0 0 0 1.5px var(--preto)}
 .btn.linha:hover{background:var(--preto);color:var(--branco)}
 :focus-visible{outline:2px solid var(--preto);outline-offset:3px}
@@ -199,7 +199,7 @@ const F={
   corte:'<path d="M2 6 Q12 9 22 20 Q11 14 2 6Z" fill="currentColor"/>',
   seta:'<path d="M5 19L19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   onda:'<path d="M2 9c3-3 5-3 8 0s5 3 8 0 4-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 4-2 4-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-  rec:'<circle cx="12" cy="12" r="8" fill="#3E5573"/>'
+  rec:'<circle cx="12" cy="12" r="8" fill="#2F4360"/>'
 };
 const seq=['onda','seta','chifre','corte','avanco','rec'];
 const svg=k=>`<svg viewBox="0 0 24 24">${F[k]}</svg>`;
