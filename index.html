@@ -108,14 +108,14 @@ section{padding:clamp(80px,10vw,128px) 0}
 .final h2{margin:0 auto}
 .final p{margin:22px auto 36px;max-width:34ch;font-size:18px;color:#dbe2ec}
 
-footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center;padding-top:44px;padding-bottom:28px}
-footer img{height:28px;width:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center}
-footer nav a,footer .ct a{text-decoration:none;font:500 13px var(--lex);text-transform:uppercase;letter-spacing:.06em;min-height:40px;display:inline-flex;align-items:center}
-footer nav a:hover,footer .ct a:hover{text-decoration:underline;text-underline-offset:6px}
-footer .ct{text-align:right;display:flex;flex-direction:column}
-footer small{grid-column:1/-1;border-top:1px solid #e3d3b6;padding-top:22px;font-size:12px;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start}footer .ct{text-align:left}}
+footer{background:#2F4360;color:var(--branco);border-top:1px solid rgba(246,232,206,.22)}
+footer .wrap{padding-top:clamp(56px,7vw,88px);padding-bottom:clamp(36px,4vw,56px)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px clamp(40px,8vw,110px)}
+footer .links div{display:flex;flex-direction:column}
+footer .links a{text-decoration:none;font:400 clamp(14px,1.2vw,17px)/1 var(--lex);text-transform:uppercase;letter-spacing:.02em;min-height:36px;display:inline-flex;align-items:center}
+footer .links a:hover{text-decoration:underline;text-underline-offset:5px}
+footer .marca{display:inline-block;font:800 100px/.8 var(--tit);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;margin:clamp(48px,7vw,96px) 0 clamp(48px,6vw,80px);color:var(--branco)}
+footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid rgba(246,232,206,.22);padding-top:28px;font:400 clamp(12px,1.05vw,15px) var(--lex);text-transform:uppercase;letter-spacing:.02em}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
@@ -184,10 +184,13 @@ footer small{grid-column:1/-1;border-top:1px solid #e3d3b6;padding-top:22px;font
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo-rino-gable.png" alt="RINO" width="200" height="44">
-    <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Instagram</a><a href="#contato">YouTube</a></nav>
-    <div class="ct"><a href="#contato">contato@rinoprodutora.com.br</a><a href="#contato">WhatsApp</a></div>
-    <small><span id="ano"></span> © RINO Produtora</small>
+    <div class="links">
+      <div><a href="#sobre">Sobre nós</a><a href="#trabalhos">Trabalhos</a></div>
+      <div><a href="#contato">Instagram</a><a href="#contato">YouTube</a></div>
+      <div><a href="#contato">contato@rinoprodutora.com.br</a><a href="#contato">WhatsApp</a></div>
+    </div>
+    <span class="marca" id="marca" aria-hidden="true">RINO</span>
+    <div class="base"><span><span id="ano"></span> © RINO Produtora • Todos os direitos reservados.</span><span>Conteúdo que avança.</span></div>
   </div>
 </footer>
 
@@ -209,6 +212,12 @@ document.getElementById('trilho').innerHTML=[...seq,...seq,...seq,...seq].map(sv
 const trab=[['set-2','Campanha'],['podcast','Videocast'],['camera','Bastidores'],['set-1','Institucional'],['estudio','Comercial'],['hero','Making of']];
 document.getElementById('grade').innerHTML=trab.map(t=>`<a href="#contato" class="rv"><img src="assets/${t[0]}.jpg" alt="" loading="lazy"><span>${t[1]}</span></a>`).join('');
 
+const marca=document.getElementById('marca');
+const ajusta=()=>{const cs=getComputedStyle(marca.parentElement),w=marca.parentElement.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const c=document.createElement('canvas').getContext('2d');c.font='800 100px '+getComputedStyle(marca).fontFamily;c.letterSpacing='-2px';
+  const t=c.measureText(marca.textContent),ink=t.actualBoundingBoxLeft+t.actualBoundingBoxRight,k=w/ink;
+  marca.style.fontSize=(100*k)+'px';marca.style.marginLeft=(t.actualBoundingBoxLeft*k)+'px'};
+new ResizeObserver(ajusta).observe(marca.parentElement);document.fonts.ready.then(ajusta);
 document.getElementById('ano').textContent=new Date().getFullYear();
 const topo=document.getElementById('topo');
 const rola=()=>topo.classList.toggle('on',scrollY>30);
