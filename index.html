@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RINO Produtora · paleta nova</title>
+<meta name="claude:search" content="Variante do site da RINO, produtora audiovisual, em tons suaves: creme, verde pistache, verde-azulado, rosa pêssego, vinho e verde profundo. Abertura pistache com título grande em caixa alta e foto do set em moldura arredondada, provas rápidas, showreel, grade de trabalhos e chamada final em vinho. Landing page de produtora de vídeo.">
+<meta name="description" content="RINO Produtora. Vídeo que não passa despercebido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Títulos: New Black. Enquanto o arquivo da fonte não está no projeto, a Outfit aparece no lugar. -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"New Black";src:url(assets/fonts/NewBlack-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  color-scheme:light;
+  --verde:#AFC29C;--branco:#F6E8CE;--preto:#203431;--cinza:#4c5a55;--ice:#91B0A9;--peach:#E0AAA4;--vinho:#86415F;
+  --tit:"New Black","Outfit",system-ui,sans-serif;--lex:"Lexend",system-ui,sans-serif;
+  --w:1180px;--pad:clamp(18px,4vw,40px);--r:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--branco);color:var(--preto);font:300 17px/1.6 var(--lex);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:var(--tit);font-weight:700;text-transform:uppercase;line-height:1.06;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,6.2vw,80px)}
+h2{font-size:clamp(30px,4.2vw,56px)}
+@media(max-width:600px){h1 br,h2 br{display:none}}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:500 14px var(--lex);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.cheio{background:var(--vinho);color:var(--branco)}
+.btn.cheio:hover{background:#6f3450}
+.btn.linha{box-shadow:inset 0 0 0 1.5px var(--preto)}
+.btn.linha:hover{background:var(--preto);color:var(--branco)}
+:focus-visible{outline:2px solid var(--preto);outline-offset:3px}
+
+/* topo */
+header{position:fixed;inset:0 0 auto;z-index:50;background:var(--verde);transition:box-shadow .3s}
+header.on{box-shadow:0 1px 0 rgba(32,52,49,.18)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;max-width:1280px}
+header .logo img{height:30px;width:auto}
+header nav{display:flex;gap:30px}
+header nav a{text-decoration:none;font:500 13px var(--lex);text-transform:uppercase;letter-spacing:.06em}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .acoes{display:flex;gap:10px}
+header .btn{min-height:42px;padding:0 18px;font-size:13px}
+@media(max-width:940px){header nav{display:none}}
+@media(max-width:560px){header .btn.linha{display:none}}
+
+/* abertura */
+.hero{background:var(--verde);text-align:center;padding:150px 0 0}
+.hero .in{display:flex;flex-direction:column;align-items:center}
+.formas{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 0 28px;color:var(--preto)}
+.formas svg{width:24px;height:24px}
+.hero .sub{margin:28px auto 36px;max-width:54ch;font-size:clamp(16px,1.5vw,19px);color:var(--cinza);text-wrap:balance}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-width:480px){.hero .ctas{flex-direction:column;width:100%;max-width:300px}.hero .ctas .btn{width:100%}}
+.palco{margin-top:64px;background:linear-gradient(var(--verde) 50%,var(--branco) 50%)}
+.palco .foto{position:relative;aspect-ratio:16/8;border-radius:28px;overflow:hidden}
+.palco img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.palco .tag{position:absolute;left:22px;bottom:20px;background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.palco .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vinho)}
+@media(max-width:600px){.palco .foto{aspect-ratio:4/3.4}}
+
+/* quem */
+section{padding:clamp(80px,10vw,128px) 0}
+.quem p{max-width:44ch;margin-top:26px;font-size:18px;color:var(--cinza)}
+.pontos{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pontos li{background:var(--verde);border-radius:18px;padding:24px 24px 26px;font-size:15px;color:var(--preto)}
+.pontos li:nth-child(2){background:var(--ice)}.pontos li:nth-child(3){background:var(--peach)}
+.pontos b{display:block;white-space:nowrap;font:700 clamp(26px,2.8vw,36px)/1.1 var(--tit);color:var(--preto);text-transform:uppercase;margin-bottom:8px}
+@media(max-width:640px){.pontos{grid-template-columns:minmax(0,1fr)}}
+.reel{position:relative;margin-top:56px;aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;display:block}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.reel:hover img{transform:scale(1.03)}
+.reel::after{content:"";position:absolute;inset:0;background:rgba(32,52,49,.3)}
+.reel .play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--vinho);color:var(--branco);display:grid;place-items:center;transition:transform .3s}
+.reel:hover .play{transform:scale(1.08)}
+.reel .rot{position:absolute;z-index:1;left:22px;bottom:20px;background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:600px){.reel{aspect-ratio:4/3}}
+
+/* faixa preta */
+.faixa{background:var(--preto);overflow:hidden;padding:30px 0}
+.trilho{display:flex;gap:44px;width:max-content;animation:corre 30s linear infinite;color:var(--peach)}
+.trilho svg:nth-child(3n){color:var(--verde)}.trilho svg:nth-child(3n+1){color:var(--ice)}
+.trilho svg{width:40px;height:40px;flex:none}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* trabalhos */
+.trab .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.trab .cab p{color:var(--cinza);max-width:32ch}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grade a{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;display:block;text-decoration:none}
+.grade img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.grade a:hover img{transform:scale(1.06)}
+.grade span{position:absolute;left:14px;bottom:14px;background:var(--branco);border-radius:999px;padding:6px 14px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em}
+.nota{margin-top:16px;font-size:13px;color:var(--cinza)}
+@media(max-width:820px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grade{grid-template-columns:minmax(0,1fr)}}
+
+/* final */
+.final{text-align:center;background:var(--vinho);color:var(--branco)}
+.final .btn.cheio{background:var(--branco);color:var(--vinho)}
+.final .btn.cheio:hover{background:var(--peach)}
+.final h2{margin:0 auto}
+.final p{margin:22px auto 36px;max-width:34ch;font-size:18px;color:#f1d9d0}
+
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center;padding-top:44px;padding-bottom:28px}
+footer img{height:28px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:center}
+footer nav a,footer .ct a{text-decoration:none;font:500 13px var(--lex);text-transform:uppercase;letter-spacing:.06em;min-height:40px;display:inline-flex;align-items:center}
+footer nav a:hover,footer .ct a:hover{text-decoration:underline;text-underline-offset:6px}
+footer .ct{text-align:right;display:flex;flex-direction:column}
+footer small{grid-column:1/-1;border-top:1px solid #e3d3b6;padding-top:22px;font-size:12px;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start}footer .ct{text-align:left}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="RINO, início"><img src="assets/logo-rino-gable.png" alt="RINO" width="200" height="44"></a>
+    <nav aria-label="Seções"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a></nav>
+    <div class="acoes"><a class="btn linha" href="#trabalhos">Ver trabalhos</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding-bottom:0">
+  <div class="wrap in">
+    <div class="formas" id="formas" aria-hidden="true"></div>
+    <h1>Vídeo que não <br>passa despercebido</h1>
+    <p class="sub">Roteiro, gravação e edição com uma equipe só. Você aprova a ideia, a gente entrega o vídeo pronto em 7 dias.</p>
+    <div class="ctas"><a class="btn linha" href="#trabalhos">Ver trabalhos</a><a class="btn cheio" href="#contato">Quero meu vídeo</a></div>
+  </div>
+  <div class="palco">
+    <div class="wrap">
+      <div class="foto">
+        <img src="assets/hero.jpg" alt="Equipe filmando em set" width="1067" height="1600">
+        <span class="tag">Gravando agora</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quem" id="sobre">
+  <div class="wrap">
+    <h2 class="rv">Ideia boa parada <br>não vira conteúdo</h2>
+    <p class="rv">Você não precisa de mais um fornecedor. Precisa de uma equipe que pensa, grava e corta junto com você, e que te diz exatamente onde o projeto está.</p>
+    <ul class="pontos rv"><li><b>1 equipe</b>do roteiro ao corte final</li><li><b>7 dias</b>da gravação à entrega</li><li><b>0 enrolação</b>você sabe cada próximo passo</li></ul>
+    <a class="reel rv" href="#trabalhos" aria-label="Assistir ao showreel">
+      <img src="assets/bastidor.jpg" alt="" loading="lazy" width="1600" height="1066">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></span>
+      <span class="rot">Assista ao showreel</span>
+    </a>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<section class="trab" id="trabalhos">
+  <div class="wrap">
+    <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Escolha um projeto e veja como a gente trabalha.</p></div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">Imagens de exemplo, para trocar pelos trabalhos da Rino.</p>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap rv">
+    <h2>Enquanto você pensa, <br>sua concorrência grava</h2>
+    <p>Manda sua ideia em uma mensagem. A gente responde com roteiro, prazo e orçamento.</p>
+    <a class="btn cheio" href="#contato">Quero gravar agora</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-rino-gable.png" alt="RINO" width="200" height="44">
+    <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Instagram</a><a href="#contato">YouTube</a></nav>
+    <div class="ct"><a href="#contato">contato@rinoprodutora.com.br</a><a href="#contato">WhatsApp</a></div>
+    <small><span id="ano"></span> © RINO Produtora</small>
+  </div>
+</footer>
+
+<script>
+{
+const F={
+  avanco:'<path d="M3 5h6l6 7-6 7H3l6-7z" fill="currentColor"/><path d="M12 5h4l6 7-6 7h-4l6-7z" fill="currentColor" opacity=".6"/>',
+  chifre:'<path d="M4 20 L20 3 L15 20 Z" fill="currentColor"/>',
+  corte:'<path d="M2 6 Q12 9 22 20 Q11 14 2 6Z" fill="currentColor"/>',
+  seta:'<path d="M5 19L19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  onda:'<path d="M2 9c3-3 5-3 8 0s5 3 8 0 4-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 4-2 4-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  rec:'<circle cx="12" cy="12" r="8" fill="#86415F"/>'
+};
+const seq=['onda','seta','chifre','corte','avanco','rec'];
+const svg=k=>`<svg viewBox="0 0 24 24">${F[k]}</svg>`;
+document.getElementById('formas').innerHTML=seq.map(svg).join('');
+document.getElementById('trilho').innerHTML=[...seq,...seq,...seq,...seq].map(svg).join('');
+
+const trab=[['set-2','Campanha'],['podcast','Videocast'],['camera','Bastidores'],['set-1','Institucional'],['estudio','Comercial'],['hero','Making of']];
+document.getElementById('grade').innerHTML=trab.map(t=>`<a href="#contato" class="rv"><img src="assets/${t[0]}.jpg" alt="" loading="lazy"><span>${t[1]}</span></a>`).join('');
+
+document.getElementById('ano').textContent=new Date().getFullYear();
+const topo=document.getElementById('topo');
+const rola=()=>topo.classList.toggle('on',scrollY>30);
+addEventListener('scroll',rola,{passive:true});rola();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+}
+</script>
+</body>
+</html>
