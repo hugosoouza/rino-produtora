@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RINO Produtora</title>
-<meta name="claude:search" content="Site da RINO, produtora audiovisual, em tons suaves: creme, verde pistache, verde-azulado, rosa pêssego, vinho e verde profundo. Abertura pistache com título grande em caixa alta e foto do set em moldura arredondada, provas rápidas, showreel, grade de trabalhos e chamada final em vinho. Landing page de produtora de vídeo.">
+<meta name="claude:search" content="Site da RINO, produtora audiovisual, em tons suaves: creme, verde pistache, verde-azulado, rosa pêssego, azul-marinho suave e verde profundo. Abertura pistache com título grande em caixa alta e foto do set em moldura arredondada, provas rápidas, showreel, grade de trabalhos e chamada final em azul-marinho. Landing page de produtora de vídeo.">
 <meta name="description" content="RINO Produtora. Vídeo que não passa despercebido.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 @font-face{font-family:"New Black";src:url(assets/fonts/NewBlack-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   color-scheme:light;
-  --verde:#AFC29C;--branco:#F6E8CE;--preto:#203431;--cinza:#4c5a55;--ice:#91B0A9;--peach:#E0AAA4;--vinho:#86415F;
+  --verde:#AFC29C;--branco:#F6E8CE;--preto:#203431;--cinza:#4c5a55;--ice:#91B0A9;--peach:#E0AAA4;--vinho:#3E5573;
   --tit:"New Black","Outfit",system-ui,sans-serif;--lex:"Lexend",system-ui,sans-serif;
   --w:1180px;--pad:clamp(18px,4vw,40px);--r:22px;
 }
@@ -32,7 +32,7 @@ p{margin:0;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:500 14px var(--lex);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.cheio{background:var(--vinho);color:var(--branco)}
-.btn.cheio:hover{background:#6f3450}
+.btn.cheio:hover{background:#33475F}
 .btn.linha{box-shadow:inset 0 0 0 1.5px var(--preto)}
 .btn.linha:hover{background:var(--preto);color:var(--branco)}
 :focus-visible{outline:2px solid var(--preto);outline-offset:3px}
@@ -106,7 +106,7 @@ section{padding:clamp(80px,10vw,128px) 0}
 .final .btn.cheio{background:var(--branco);color:var(--vinho)}
 .final .btn.cheio:hover{background:var(--peach)}
 .final h2{margin:0 auto}
-.final p{margin:22px auto 36px;max-width:34ch;font-size:18px;color:#f1d9d0}
+.final p{margin:22px auto 36px;max-width:34ch;font-size:18px;color:#dbe2ec}
 
 footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center;padding-top:44px;padding-bottom:28px}
 footer img{height:28px;width:auto}
@@ -199,7 +199,7 @@ const F={
   corte:'<path d="M2 6 Q12 9 22 20 Q11 14 2 6Z" fill="currentColor"/>',
   seta:'<path d="M5 19L19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   onda:'<path d="M2 9c3-3 5-3 8 0s5 3 8 0 4-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 4-2 4-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-  rec:'<circle cx="12" cy="12" r="8" fill="#86415F"/>'
+  rec:'<circle cx="12" cy="12" r="8" fill="#3E5573"/>'
 };
 const seq=['onda','seta','chifre','corte','avanco','rec'];
 const svg=k=>`<svg viewBox="0 0 24 24">${F[k]}</svg>`;
