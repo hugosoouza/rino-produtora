@@ -51,18 +51,36 @@ header .btn{min-height:42px;padding:0 18px;font-size:13px}
 @media(max-width:560px){header .btn.linha{display:none}}
 
 /* abertura */
-.hero{background:var(--verde);text-align:center;padding:150px 0 0}
-.hero .in{display:flex;flex-direction:column;align-items:center}
-.formas{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 0 28px;color:var(--preto)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 110px;background:var(--preto);color:var(--branco);overflow:hidden}
+.hero .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.hero::after{background:rgba(32,52,49,.7)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(32,52,49,.62),rgba(32,52,49,.48) 45%,rgba(32,52,49,.7))}
+.hero .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.formas{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 0 28px;color:var(--branco)}
 .formas svg{width:24px;height:24px}
-.hero .sub{margin:28px auto 36px;max-width:72ch;font-size:clamp(16px,1.5vw,19px);color:var(--cinza);text-wrap:balance}
+.hero .sub{margin:28px auto 36px;max-width:72ch;font-size:clamp(16px,1.5vw,19px);color:rgba(246,232,206,.88);text-wrap:balance}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .btn.linha{box-shadow:inset 0 0 0 1.5px var(--branco);color:var(--branco)}
+.hero .btn.linha:hover{background:var(--branco);color:var(--preto)}
 @media(max-width:480px){.hero .ctas{flex-direction:column;width:100%;max-width:300px}.hero .ctas .btn{width:100%}}
-.palco{position:relative;margin-top:64px;width:100%;height:min(100svh,56.25vw);min-height:420px;overflow:hidden;background:var(--preto)}
-.palco video{display:block;width:100%;height:100%;object-fit:cover}
-.palco .tag{position:absolute;left:var(--pad);bottom:clamp(20px,3vw,36px);background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
-.palco .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vinho)}
-@media(max-width:600px){.palco{height:auto;min-height:0;aspect-ratio:4/5}}
+.hero .tag{position:absolute;z-index:1;left:var(--pad);bottom:clamp(20px,3vw,36px);background:var(--branco);color:var(--preto);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hero .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vinho)}
+
+/* entrada */
+#intro{position:fixed;inset:0;z-index:100;background:var(--preto);display:grid;place-items:center;animation:sai .9s cubic-bezier(.75,0,.2,1) 1.9s forwards}
+#intro img{width:clamp(180px,24vw,320px);height:auto;opacity:0;animation:logo .9s cubic-bezier(.2,.7,.2,1) .25s forwards}
+@keyframes logo{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sai{to{transform:translateY(-100%)}}
+.hero .in{animation:sobe .9s cubic-bezier(.2,.7,.2,1) 2.3s both}
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* player */
+#player{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none}
+#player::backdrop{background:rgba(32,52,49,.92)}
+#player video{display:block;width:100%;height:auto;border-radius:16px;background:#000}
+#player button{position:absolute;top:-52px;right:0;background:var(--branco);color:var(--preto);border:0;border-radius:999px;min-height:40px;padding:0 18px;font:500 13px var(--lex);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+#player{overflow:visible}
 
 /* quem */
 section{padding:clamp(80px,10vw,128px) 0}
@@ -73,8 +91,8 @@ section{padding:clamp(80px,10vw,128px) 0}
 .pontos b{display:block;white-space:nowrap;font:700 clamp(26px,2.8vw,36px)/1.1 var(--tit);color:var(--preto);text-transform:uppercase;margin-bottom:8px}
 @media(max-width:640px){.pontos{grid-template-columns:minmax(0,1fr)}}
 .reel{position:relative;margin-top:56px;aspect-ratio:16/8;border-radius:var(--r);overflow:hidden;display:block}
-.reel img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.reel:hover img{transform:scale(1.03)}
+.reel img,.reel video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.reel:hover video{transform:scale(1.03)}
 .reel::after{content:"";position:absolute;inset:0;background:rgba(32,52,49,.3)}
 .reel .play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--vinho);color:var(--branco);display:grid;place-items:center;transition:transform .3s}
 .reel:hover .play{transform:scale(1.08)}
@@ -158,6 +176,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><img src="assets/logo-rino-creme.png" alt="" width="800" height="181"></div>
 
 <header id="topo">
   <div class="wrap">
@@ -168,19 +187,17 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </header>
 
 <main>
-<section class="hero" id="inicio" style="padding-bottom:0">
+<section class="hero" id="inicio">
+  <video class="fundo" autoplay muted loop playsinline preload="auto" poster="assets/abertura-poster.jpg" aria-hidden="true">
+    <source src="assets/abertura.mp4" type="video/mp4">
+  </video>
   <div class="wrap in">
     <div class="formas" id="formas" aria-hidden="true"></div>
     <h1>Conteúdo que faz <br>sua marca avançar</h1>
     <p class="sub">A Rino é a produtora que cuida da estratégia, da produção e da edição. <br>Vídeo, redes sociais, videocast e foto com uma equipe só.</p>
     <div class="ctas"><a class="btn linha" href="#servicos">Ver serviços</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
   </div>
-  <div class="palco">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/set-2.jpg" aria-label="Bastidores de gravação da Rino">
-      <source src="assets/abertura.mp4" type="video/mp4">
-    </video>
-    <span class="tag">Gravando agora</span>
-  </div>
+  <span class="tag">Gravando agora</span>
 </section>
 
 <section class="quem" id="sobre">
@@ -188,8 +205,8 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <h2 class="rv">Ideia boa parada <br>não vira conteúdo</h2>
     <p class="rv">Postar sem plano, depender de três fornecedores e esperar semanas por um material custa caro. Com a Rino, quem pensa é quem grava, edita e entrega.</p>
     <ul class="pontos rv"><li><b>1 equipe</b>da estratégia à entrega final</li><li><b>7 dias</b>da gravação à entrega</li><li><b>0 enrolação</b>você sabe cada próximo passo</li></ul>
-    <a class="reel rv" href="#trabalhos" aria-label="Assistir ao showreel">
-      <img src="assets/bastidor.jpg" alt="" loading="lazy" width="1600" height="1066">
+    <a class="reel rv" href="assets/showreel.mp4" aria-label="Assistir ao showreel">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/reel-poster.jpg" aria-hidden="true"><source src="assets/reel.mp4" type="video/mp4"></video>
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></span>
       <span class="rot">Assista ao showreel</span>
     </a>
@@ -265,6 +282,11 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </footer>
 
+<dialog id="player" aria-label="Showreel da Rino">
+  <button type="button" id="fechar">Fechar</button>
+  <video controls playsinline preload="none" poster="assets/reel-poster.jpg"><source src="assets/showreel.mp4" type="video/mp4"></video>
+</dialog>
+
 <script>
 {
 const F={
@@ -273,7 +295,7 @@ const F={
   corte:'<path d="M2 6 Q12 9 22 20 Q11 14 2 6Z" fill="currentColor"/>',
   seta:'<path d="M5 19L19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
   onda:'<path d="M2 9c3-3 5-3 8 0s5 3 8 0 4-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 4-2 4-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-  rec:'<circle cx="12" cy="12" r="8" fill="#2F4360"/>'
+  rec:'<circle cx="12" cy="12" r="8" fill="#E0AAA4"/>'
 };
 const seq=['onda','seta','chifre','corte','avanco','rec'];
 const svg=k=>`<svg viewBox="0 0 24 24">${F[k]}</svg>`;
@@ -284,6 +306,13 @@ const trab=[['set-2','Campanha'],['podcast','Videocast'],['camera','Bastidores']
 document.getElementById('grade').innerHTML=trab.map(t=>`<a href="#contato" class="rv"><img src="assets/${t[0]}.jpg" alt="" loading="lazy"><span>${t[1]}</span></a>`).join('');
 
 document.getElementById('ano').textContent=new Date().getFullYear();
+const intro=document.getElementById('intro');
+intro.addEventListener('animationend',e=>{if(e.animationName==='sai')intro.remove()});
+const pl=document.getElementById('player'),pv=pl.querySelector('video');
+document.querySelector('.reel').addEventListener('click',e=>{if(!pl.showModal)return;e.preventDefault();pl.showModal();pv.play()});
+document.getElementById('fechar').addEventListener('click',()=>pl.close());
+pl.addEventListener('click',e=>{if(e.target===pl)pl.close()});
+pl.addEventListener('close',()=>pv.pause());
 const topo=document.getElementById('topo');
 const rola=()=>topo.classList.toggle('on',scrollY>30);
 addEventListener('scroll',rola,{passive:true});rola();
