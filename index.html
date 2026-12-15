@@ -26,7 +26,7 @@ a{color:inherit}
 h1,h2{font-family:var(--tit);font-weight:700;text-transform:uppercase;line-height:1.06;margin:0;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(36px,6.2vw,80px)}
 h2{font-size:clamp(30px,4.2vw,56px)}
-@media(max-width:600px){h1 br,h2 br{display:none}}
+@media(max-width:600px){h1 br,h2 br,.sub br{display:none}}
 p{margin:0;text-wrap:pretty}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:500 14px var(--lex);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
@@ -55,7 +55,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:13px}
 .hero .in{display:flex;flex-direction:column;align-items:center}
 .formas{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 0 28px;color:var(--preto)}
 .formas svg{width:24px;height:24px}
-.hero .sub{margin:28px auto 36px;max-width:54ch;font-size:clamp(16px,1.5vw,19px);color:var(--cinza);text-wrap:balance}
+.hero .sub{margin:28px auto 36px;max-width:72ch;font-size:clamp(16px,1.5vw,19px);color:var(--cinza);text-wrap:balance}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @media(max-width:480px){.hero .ctas{flex-direction:column;width:100%;max-width:300px}.hero .ctas .btn{width:100%}}
 .palco{margin-top:64px;background:linear-gradient(var(--verde) 50%,var(--branco) 50%)}
@@ -173,7 +173,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap in">
     <div class="formas" id="formas" aria-hidden="true"></div>
     <h1>Conteúdo que faz <br>sua marca avançar</h1>
-    <p class="sub">A Rino é a produtora que cuida da estratégia, da produção e da edição do seu conteúdo. Vídeo, redes sociais, videocast e foto com uma equipe só, do briefing à entrega.</p>
+    <p class="sub">A Rino é a produtora que cuida da estratégia, da produção e da edição. <br>Vídeo, redes sociais, videocast e foto com uma equipe só.</p>
     <div class="ctas"><a class="btn linha" href="#servicos">Ver serviços</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
   </div>
   <div class="palco">
