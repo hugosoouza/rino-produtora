@@ -58,12 +58,11 @@ header .btn{min-height:42px;padding:0 18px;font-size:13px}
 .hero .sub{margin:28px auto 36px;max-width:72ch;font-size:clamp(16px,1.5vw,19px);color:var(--cinza);text-wrap:balance}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @media(max-width:480px){.hero .ctas{flex-direction:column;width:100%;max-width:300px}.hero .ctas .btn{width:100%}}
-.palco{margin-top:64px;background:linear-gradient(var(--verde) 50%,var(--branco) 50%)}
-.palco .foto{position:relative;aspect-ratio:16/8;border-radius:28px;overflow:hidden}
-.palco img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.palco .tag{position:absolute;left:22px;bottom:20px;background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.palco{position:relative;margin-top:64px;width:100%;height:min(100svh,56.25vw);min-height:420px;overflow:hidden;background:var(--preto)}
+.palco video{display:block;width:100%;height:100%;object-fit:cover}
+.palco .tag{position:absolute;left:var(--pad);bottom:clamp(20px,3vw,36px);background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
 .palco .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vinho)}
-@media(max-width:600px){.palco .foto{aspect-ratio:4/3.4}}
+@media(max-width:600px){.palco{height:auto;min-height:0;aspect-ratio:4/5}}
 
 /* quem */
 section{padding:clamp(80px,10vw,128px) 0}
@@ -177,12 +176,10 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <div class="ctas"><a class="btn linha" href="#servicos">Ver serviços</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
   </div>
   <div class="palco">
-    <div class="wrap">
-      <div class="foto">
-        <img src="assets/hero.jpg" alt="Equipe filmando em set" width="1067" height="1600">
-        <span class="tag">Gravando agora</span>
-      </div>
-    </div>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/set-2.jpg" aria-label="Bastidores de gravação da Rino">
+      <source src="assets/abertura.mp4" type="video/mp4">
+    </video>
+    <span class="tag">Gravando agora</span>
   </div>
 </section>
 
