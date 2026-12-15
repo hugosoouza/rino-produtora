@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RINO Produtora</title>
-<meta name="claude:search" content="Site da RINO, produtora audiovisual, em tons suaves: creme, verde pistache, verde-azulado, rosa pêssego, azul-marinho suave e verde profundo. Abertura pistache com título grande em caixa alta e foto do set em moldura arredondada, provas rápidas, showreel, grade de trabalhos e chamada final em azul-marinho. Landing page de produtora de vídeo.">
-<meta name="description" content="RINO Produtora. Vídeo que não passa despercebido.">
+<meta name="claude:search" content="Site da RINO, produtora de conteúdo, em tons suaves: creme, verde pistache, verde-azulado, rosa pêssego, azul-marinho suave e verde profundo. Abertura pistache com título grande em caixa alta e foto do set em moldura arredondada, provas rápidas, showreel, serviços, grade de trabalhos, etapas, perguntas frequentes e chamada final em azul-marinho. Landing page de vendas de produtora de conteúdo.">
+<meta name="description" content="RINO Produtora: estratégia, vídeo, conteúdo para redes, videocast, fotografia e edição com uma equipe só. Peça seu orçamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Títulos: New Black. Enquanto o arquivo da fonte não está no projeto, a Outfit aparece no lugar. -->
@@ -82,6 +82,41 @@ section{padding:clamp(80px,10vw,128px) 0}
 .reel .rot{position:absolute;z-index:1;left:22px;bottom:20px;background:var(--branco);border-radius:999px;padding:8px 16px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:600px){.reel{aspect-ratio:4/3}}
 
+/* serviços */
+.serv{background:var(--ice)}
+.serv .cab,.passos .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px}
+.serv .cab p,.passos .cab p{max-width:34ch;font-size:17px}
+.serv .cab p{color:var(--preto)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards li{background:var(--branco);border-radius:20px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:12px}
+.cards i{font:500 12px var(--lex);font-style:normal;letter-spacing:.1em;color:var(--cinza)}
+.cards h3{margin:0;font:700 clamp(21px,1.9vw,25px)/1.12 var(--tit);text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.cards p{font-size:15.5px;color:var(--cinza)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* etapas */
+.passos{background:var(--verde)}
+.passos .cab p{color:var(--preto)}
+.etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:e}
+.etapas li{background:var(--branco);border-radius:20px;padding:26px 24px 28px;font-size:15.5px;color:var(--cinza);counter-increment:e}
+.etapas li::before{content:"0" counter(e);display:block;font:700 40px/1 var(--tit);color:var(--vinho);margin-bottom:18px}
+.etapas b{display:block;font:700 21px/1.15 var(--tit);text-transform:uppercase;color:var(--preto);margin-bottom:8px}
+@media(max-width:900px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.etapas{grid-template-columns:minmax(0,1fr)}}
+
+/* perguntas */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+.faq h2 + p{margin-top:20px;color:var(--cinza);max-width:32ch}
+.faq details{border-top:1px solid rgba(32,52,49,.22)}
+.faq details:last-child{border-bottom:1px solid rgba(32,52,49,.22)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:500 17px/1.35 var(--lex)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 var(--lex);color:var(--vinho);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--cinza);max-width:58ch}
+
 /* faixa preta */
 .faixa{background:var(--preto);overflow:hidden;padding:30px 0}
 .trilho{display:flex;gap:44px;width:max-content;animation:corre 30s linear infinite;color:var(--peach)}
@@ -128,7 +163,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <header id="topo">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="RINO, início"><img src="assets/logo-rino-gable.png" alt="RINO" width="200" height="44"></a>
-    <nav aria-label="Seções"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#contato">Contato</a></nav>
+    <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
     <div class="acoes"><a class="btn linha" href="#trabalhos">Ver trabalhos</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
   </div>
 </header>
@@ -137,9 +172,9 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="hero" id="inicio" style="padding-bottom:0">
   <div class="wrap in">
     <div class="formas" id="formas" aria-hidden="true"></div>
-    <h1>Vídeo que não <br>passa despercebido</h1>
-    <p class="sub">Roteiro, gravação e edição com uma equipe só. Você aprova a ideia, a gente entrega o vídeo pronto em 7 dias.</p>
-    <div class="ctas"><a class="btn linha" href="#trabalhos">Ver trabalhos</a><a class="btn cheio" href="#contato">Quero meu vídeo</a></div>
+    <h1>Conteúdo que faz <br>sua marca avançar</h1>
+    <p class="sub">A Rino é a produtora que cuida da estratégia, da produção e da edição do seu conteúdo. Vídeo, redes sociais, videocast e foto com uma equipe só, do briefing à entrega.</p>
+    <div class="ctas"><a class="btn linha" href="#servicos">Ver serviços</a><a class="btn cheio" href="#contato">Pedir orçamento</a></div>
   </div>
   <div class="palco">
     <div class="wrap">
@@ -154,8 +189,8 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="quem" id="sobre">
   <div class="wrap">
     <h2 class="rv">Ideia boa parada <br>não vira conteúdo</h2>
-    <p class="rv">Você não precisa de mais um fornecedor. Precisa de uma equipe que pensa, grava e corta junto com você, e que te diz exatamente onde o projeto está.</p>
-    <ul class="pontos rv"><li><b>1 equipe</b>do roteiro ao corte final</li><li><b>7 dias</b>da gravação à entrega</li><li><b>0 enrolação</b>você sabe cada próximo passo</li></ul>
+    <p class="rv">Postar sem plano, depender de três fornecedores e esperar semanas por um material custa caro. Com a Rino, quem pensa é quem grava, edita e entrega.</p>
+    <ul class="pontos rv"><li><b>1 equipe</b>da estratégia à entrega final</li><li><b>7 dias</b>da gravação à entrega</li><li><b>0 enrolação</b>você sabe cada próximo passo</li></ul>
     <a class="reel rv" href="#trabalhos" aria-label="Assistir ao showreel">
       <img src="assets/bastidor.jpg" alt="" loading="lazy" width="1600" height="1066">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></span>
@@ -164,21 +199,59 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </section>
 
+<section class="serv" id="servicos">
+  <div class="wrap">
+    <div class="cab rv"><h2>Tudo que sua marca <br>precisa para aparecer</h2><p>Contrate um serviço ou monte o pacote completo. A direção é a mesma do começo ao fim.</p></div>
+    <ul class="cards">
+      <li class="rv"><i>01</i><h3>Estratégia de conteúdo</h3><p>Objetivo, público, linha editorial e calendário. Cada peça nasce com um motivo para existir.</p></li>
+      <li class="rv"><i>02</i><h3>Vídeos para marcas</h3><p>Institucional, comercial e campanha, com roteiro, direção, gravação e finalização.</p></li>
+      <li class="rv"><i>03</i><h3>Conteúdo para redes</h3><p>Reels, stories e cortes no formato certo para cada plataforma, com volume e constância.</p></li>
+      <li class="rv"><i>04</i><h3>Videocast e podcast</h3><p>Formato, cenário, gravação com várias câmeras e cortes prontos para distribuir.</p></li>
+      <li class="rv"><i>05</i><h3>Fotografia</h3><p>Produto, equipe, eventos e bastidores, com a mesma linguagem visual dos seus vídeos.</p></li>
+      <li class="rv"><i>06</i><h3>Edição e pós-produção</h3><p>Já tem material bruto? A gente corta, trata a cor e o som, e entrega pronto para publicar.</p></li>
+    </ul>
+  </div>
+</section>
+
 <div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
 
 <section class="trab" id="trabalhos">
   <div class="wrap">
-    <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Escolha um projeto e veja como a gente trabalha.</p></div>
+    <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Campanhas, videocasts, institucionais e bastidores. Veja o que já saiu do nosso set.</p></div>
     <div class="grade" id="grade"></div>
     <p class="nota">Imagens de exemplo, para trocar pelos trabalhos da Rino.</p>
+  </div>
+</section>
+
+<section class="passos" id="como">
+  <div class="wrap">
+    <div class="cab rv"><h2>Do briefing à entrega, <br>sem surpresa</h2><p>Você sabe onde o projeto está e qual é o próximo passo em todas as etapas.</p></div>
+    <ol class="etapas">
+      <li class="rv"><b>Conversa</b>Você conta o objetivo. A gente entende a marca, o público e o que precisa sair.</li>
+      <li class="rv"><b>Plano</b>Roteiro, cronograma e orçamento fechados antes de qualquer gravação.</li>
+      <li class="rv"><b>Produção</b>Equipe própria no set, com direção do início ao fim.</li>
+      <li class="rv"><b>Entrega</b>Material editado, aprovado e no formato de cada canal, pronto para publicar.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="perguntas">
+  <div class="wrap">
+    <div class="rv"><h2>Dúvidas antes <br>de fechar</h2><p>Ficou outra dúvida? Manda no WhatsApp que a gente responde.</p></div>
+    <div class="rv">
+      <details><summary>Preciso chegar com a ideia pronta?</summary><p>Não. Se você tiver só o objetivo, a gente cria o roteiro e o plano com você. Se já tiver tudo pronto, a gente executa.</p></details>
+      <details><summary>A Rino faz só vídeo?</summary><p>Não. A gente cuida da estratégia, do conteúdo para redes, de videocast, de fotografia e da edição. Dá para contratar um serviço ou o pacote completo.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Depende do projeto, e o prazo entra no plano antes de começar. Um vídeo padrão fica pronto em até 7 dias depois da gravação.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do formato e do volume. Você manda a ideia e recebe um orçamento fechado, com tudo o que está incluso descrito.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="final" id="contato">
   <div class="wrap rv">
     <h2>Enquanto você pensa, <br>sua concorrência produz</h2>
-    <p>Manda sua ideia em uma mensagem. A gente responde com roteiro, prazo e orçamento.</p>
-    <a class="btn cheio" href="#contato">Quero gravar agora</a>
+    <p>Conta o que sua marca precisa. A gente responde com plano, prazo e orçamento.</p>
+    <a class="btn cheio" href="#contato">Pedir orçamento</a>
   </div>
 </section>
 </main>
@@ -186,7 +259,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <footer>
   <div class="wrap">
     <div class="links">
-      <div><a href="#sobre">Sobre nós</a><a href="#trabalhos">Trabalhos</a></div>
+      <div><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#como">Como funciona</a></div>
       <div><a href="#contato">Instagram</a><a href="#contato">YouTube</a></div>
       <div><a href="#contato">contato@rinoprodutora.com.br</a><a href="#contato">WhatsApp</a></div>
     </div>
