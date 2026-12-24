@@ -345,7 +345,7 @@ const catalogos=[
   {titulo:'Hallel 2026',tipo:'Cobertura de fotografia',capa:hal[2],pos:'center 50%',fotos:hal},
   {titulo:'Expomix - Xand Avião 2026',tipo:'Cobertura de fotografia',capa:xan[5],pos:'center 62%',fotos:xan},
   {titulo:'Expomix - Lauana Prado 2026',tipo:'Cobertura de fotografia',capa:lau[4],pos:'center 56%',fotos:lau},
-  {titulo:'Expomix - Mari Fernandes 2026',tipo:'Cobertura de fotografia',capa:mari[0],pos:'75% 46%',fotos:mari},
+  {titulo:'Expomix - Mari Fernandes 2026',tipo:'Cobertura de fotografia',capa:mari[4],pos:'center 66%',fotos:mari},
 ];
 const cat=document.getElementById('catalogo');
 document.getElementById('grade').innerHTML=catalogos.map((c,i)=>`<a href="#trabalhos" class="rv" data-i="${i}" aria-label="Ver catálogo: ${c.titulo}"><img src="${c.capa}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span>${c.titulo}</span><em>Ver ${c.fotos.length} fotos</em></a>`).join('');
