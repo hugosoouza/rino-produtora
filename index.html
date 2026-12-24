@@ -145,6 +145,7 @@ section{padding:clamp(80px,10vw,128px) 0}
 .grade a{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;display:block;text-decoration:none}
 .grade img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .grade a:hover img{transform:scale(1.06)}
+.grade a:nth-child(3n+1):last-child{grid-column:1/-1;aspect-ratio:21/8}
 .grade span{position:absolute;left:14px;bottom:14px;background:var(--branco);border-radius:16px;padding:6px 14px;font:500 12px var(--lex);text-transform:uppercase;letter-spacing:.08em;max-width:calc(100% - 28px);line-height:1.35;text-wrap:balance}
 .grade em{position:absolute;right:14px;top:14px;background:var(--vinho);color:var(--branco);border-radius:999px;padding:6px 14px;font:500 12px var(--lex);font-style:normal;text-transform:uppercase;letter-spacing:.08em;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
 .grade a:hover em,.grade a:focus-visible em{opacity:1;transform:none}
@@ -165,8 +166,8 @@ section{padding:clamp(80px,10vw,128px) 0}
 @media(max-width:560px){#catalogo .fotos{grid-template-columns:1fr}}
 #catalogo .rodape{text-align:center;padding:0 var(--pad) 80px}
 .nota{margin-top:16px;font-size:13px;color:var(--cinza)}
-@media(max-width:820px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.grade{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.grade a:nth-child(3n+1):last-child{grid-column:auto;aspect-ratio:4/3}.grade a:nth-child(odd):last-child{grid-column:1/-1;aspect-ratio:2/1}}
+@media(max-width:480px){.grade{grid-template-columns:minmax(0,1fr)}.grade a:nth-child(odd):last-child{aspect-ratio:4/3}}
 
 /* final */
 .final{text-align:center;background:var(--vinho);color:var(--branco)}
@@ -332,6 +333,7 @@ const ele=Array.from({length:18},(_,i)=>`assets/trabalhos/eleicoes-2026/eleicoes
 const via=Array.from({length:18},(_,i)=>`assets/trabalhos/via-sacra/via-sacra-${String(i+1).padStart(2,'0')}.jpg?v=5`);
 const hal=Array.from({length:18},(_,i)=>`assets/trabalhos/hallel-2026/hallel-${String(i+1).padStart(2,'0')}.jpg?v=4`);
 const xan=Array.from({length:6},(_,i)=>`assets/trabalhos/expomix-xand-aviao/expomix-${String(i+1).padStart(2,'0')}.jpg?v=2`);
+const lau=Array.from({length:6},(_,i)=>`assets/trabalhos/expomix-lauana-prado/lauana-${String(i+1).padStart(2,'0')}.jpg?v=1`);
 const catalogos=[
   {titulo:'LC Joias - Campanha Dia dos Namorados',tipo:'Ensaio de fotografia',capa:lc[11],pos:'center 22%',fotos:lc},
   {titulo:'LC Joias - Campanha de Natal',tipo:'Ensaio de fotografia',capa:natal[5],pos:'center 32%',fotos:natal},
@@ -339,6 +341,7 @@ const catalogos=[
   {titulo:'Via Sacra - Planaltina DF',tipo:'Cobertura de fotografia',capa:via[5],pos:'center 60%',fotos:via},
   {titulo:'Hallel 2026',tipo:'Cobertura de fotografia',capa:hal[2],pos:'center 50%',fotos:hal},
   {titulo:'Expomix - Xand Avião 2026',tipo:'Cobertura de fotografia',capa:xan[5],pos:'center 62%',fotos:xan},
+  {titulo:'Expomix - Lauana Prado 2026',tipo:'Cobertura de fotografia',capa:lau[0],pos:'center 47%',fotos:lau},
 ];
 const cat=document.getElementById('catalogo');
 document.getElementById('grade').innerHTML=catalogos.map((c,i)=>`<a href="#trabalhos" class="rv" data-i="${i}" aria-label="Ver catálogo: ${c.titulo}"><img src="${c.capa}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span>${c.titulo}</span><em>Ver ${c.fotos.length} fotos</em></a>`).join('');
