@@ -248,7 +248,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 <section class="trab" id="trabalhos">
   <div class="wrap">
-    <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Campanhas, videocasts, institucionais e bastidores. Veja o que já saiu do nosso set.</p></div>
+    <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2></div>
     <div class="grade" id="grade"></div>
     <p class="nota">Clique em um trabalho para ver o catálogo completo.</p>
   </div>
@@ -338,6 +338,7 @@ const xan=Array.from({length:6},(_,i)=>`assets/trabalhos/expomix-xand-aviao/expo
 const lau=Array.from({length:6},(_,i)=>`assets/trabalhos/expomix-lauana-prado/lauana-${String(i+1).padStart(2,'0')}.jpg?v=2`);
 const mari=Array.from({length:6},(_,i)=>`assets/trabalhos/expomix-mari-fernandes/mari-${String(i+1).padStart(2,'0')}.jpg?v=1`);
 const mk=Array.from({length:18},(_,i)=>`assets/trabalhos/expomix-matheus-kauan/mk-${String(i+1).padStart(2,'0')}.jpg?v=2`);
+const leo=Array.from({length:6},(_,i)=>`assets/trabalhos/feira-da-uva-leonardo/leonardo-${String(i+1).padStart(2,'0')}.jpg?v=1`);
 const catalogos=[
   {titulo:'LC Joias - Dia dos Namorados',tipo:'Ensaio de fotografia',capa:lc[11],pos:'center 22%',fotos:lc},
   {titulo:'LC Joias - Natal',tipo:'Ensaio de fotografia',capa:natal[5],pos:'center 32%',fotos:natal},
@@ -348,6 +349,7 @@ const catalogos=[
   {titulo:'Expomix - Lauana Prado 2026',tipo:'Cobertura de fotografia',capa:lau[4],pos:'center 56%',fotos:lau},
   {titulo:'Expomix - Mari Fernandes 2026',tipo:'Cobertura de fotografia',capa:mari[4],pos:'center 66%',fotos:mari},
   {titulo:'Expomix - Matheus & Kauan 2026',tipo:'Cobertura de fotografia',capa:mk[3],pos:'center 68%',fotos:mk},
+  {titulo:'Feira da Uva - Leonardo 2025',tipo:'Cobertura de fotografia',capa:'assets/trabalhos/feira-da-uva-leonardo/leonardo-capa.jpg?v=1',pos:'center 40%',fotos:leo},
 ];
 const cat=document.getElementById('catalogo');
 document.getElementById('grade').innerHTML=catalogos.map((c,i)=>`<a href="#trabalhos" class="rv" data-i="${i}" aria-label="Ver catálogo: ${c.titulo}"><img src="${c.capa}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span>${c.titulo}</span><em>Ver ${c.fotos.length} fotos</em></a>`).join('');
