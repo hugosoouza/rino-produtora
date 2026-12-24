@@ -244,7 +244,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Campanhas, videocasts, institucionais e bastidores. Veja o que já saiu do nosso set.</p></div>
     <div class="grade" id="grade"></div>
-    <p class="nota">Clique em um trabalho para ver o catálogo completo. Os cards além da LC Dia dos Namorados ainda usam imagens de exemplo.</p>
+    <p class="nota">Clique em um trabalho para ver o catálogo completo. Os cards além dos dois da LC ainda usam imagens de exemplo.</p>
   </div>
 </section>
 
@@ -324,9 +324,10 @@ document.getElementById('trilho').innerHTML=[...seq,...seq,...seq,...seq].map(sv
 const ex=['set-2','podcast','camera','set-1','estudio','hero','bastidor'].map(f=>`assets/${f}.jpg`);
 const giro=n=>ex.slice(n).concat(ex.slice(0,n));
 const lc=Array.from({length:16},(_,i)=>`assets/trabalhos/lc-joalheria/lc-${String(i+1).padStart(2,'0')}.jpg`);
+const natal=Array.from({length:16},(_,i)=>`assets/trabalhos/lc-joias-natal/lc-natal-${String(i+1).padStart(2,'0')}.jpg`);
 const catalogos=[
   {titulo:'LC Dia dos Namorados',tipo:'Ensaio de fotografia',capa:lc[0],pos:'center 22%',fotos:lc},
-  {titulo:'Campanha',tipo:'Vídeo e foto',capa:ex[0],fotos:giro(0)},
+  {titulo:'LC Joias Natal',tipo:'Ensaio de fotografia',capa:natal[0],pos:'center 60%',fotos:natal},
   {titulo:'Videocast',tipo:'Videocast e cortes',capa:ex[1],fotos:giro(1)},
   {titulo:'Bastidores',tipo:'Fotografia',capa:ex[2],fotos:giro(2)},
   {titulo:'Institucional',tipo:'Vídeo',capa:ex[3],fotos:giro(3)},
