@@ -244,7 +244,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Campanhas, videocasts, institucionais e bastidores. Veja o que já saiu do nosso set.</p></div>
     <div class="grade" id="grade"></div>
-    <p class="nota">Imagens de exemplo. Cada card abre um catálogo com mais fotos do trabalho.</p>
+    <p class="nota">Clique em um trabalho para ver o catálogo completo. Os cards além da LC Joalheria ainda usam imagens de exemplo.</p>
   </div>
 </section>
 
@@ -323,16 +323,17 @@ document.getElementById('trilho').innerHTML=[...seq,...seq,...seq,...seq].map(sv
    ponha as fotos em assets/trabalhos/<pasta>/ e liste aqui. */
 const ex=['set-2','podcast','camera','set-1','estudio','hero','bastidor'].map(f=>`assets/${f}.jpg`);
 const giro=n=>ex.slice(n).concat(ex.slice(0,n));
+const lc=Array.from({length:16},(_,i)=>`assets/trabalhos/lc-joalheria/lc-${String(i+1).padStart(2,'0')}.jpg`);
 const catalogos=[
+  {titulo:'LC Joalheria',tipo:'Ensaio de fotografia',capa:lc[0],pos:'center 22%',fotos:lc},
   {titulo:'Campanha',tipo:'Vídeo e foto',capa:ex[0],fotos:giro(0)},
   {titulo:'Videocast',tipo:'Videocast e cortes',capa:ex[1],fotos:giro(1)},
   {titulo:'Bastidores',tipo:'Fotografia',capa:ex[2],fotos:giro(2)},
   {titulo:'Institucional',tipo:'Vídeo',capa:ex[3],fotos:giro(3)},
   {titulo:'Comercial',tipo:'Vídeo e foto',capa:ex[4],fotos:giro(4)},
-  {titulo:'Making of',tipo:'Fotografia',capa:ex[5],fotos:giro(5)}
 ];
 const cat=document.getElementById('catalogo');
-document.getElementById('grade').innerHTML=catalogos.map((c,i)=>`<a href="#trabalhos" class="rv" data-i="${i}" aria-label="Ver catálogo: ${c.titulo}"><img src="${c.capa}" alt="" loading="lazy"><span>${c.titulo}</span><em>Ver ${c.fotos.length} fotos</em></a>`).join('');
+document.getElementById('grade').innerHTML=catalogos.map((c,i)=>`<a href="#trabalhos" class="rv" data-i="${i}" aria-label="Ver catálogo: ${c.titulo}"><img src="${c.capa}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span>${c.titulo}</span><em>Ver ${c.fotos.length} fotos</em></a>`).join('');
 document.getElementById('grade').addEventListener('click',e=>{
   const a=e.target.closest('a[data-i]');if(!a||!cat.showModal)return;e.preventDefault();
   const c=catalogos[a.dataset.i];
