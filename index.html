@@ -247,7 +247,7 @@ footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="wrap">
     <div class="cab rv"><h2>Bastidor real, <br>resultado na tela</h2><p>Campanhas, videocasts, institucionais e bastidores. Veja o que já saiu do nosso set.</p></div>
     <div class="grade" id="grade"></div>
-    <p class="nota">Clique em um trabalho para ver o catálogo completo. Os cards além da LC e de Eleições 2026 ainda usam imagens de exemplo.</p>
+    <p class="nota">Clique em um trabalho para ver o catálogo completo. O card Comercial ainda usa imagens de exemplo.</p>
   </div>
 </section>
 
@@ -329,12 +329,14 @@ const giro=n=>ex.slice(n).concat(ex.slice(0,n));
 const lc=Array.from({length:18},(_,i)=>`assets/trabalhos/lc-joalheria/lc-${String(i+1).padStart(2,'0')}.jpg?v=3`);
 const natal=Array.from({length:18},(_,i)=>`assets/trabalhos/lc-joias-natal/lc-natal-${String(i+1).padStart(2,'0')}.jpg?v=3`);
 const ele=Array.from({length:18},(_,i)=>`assets/trabalhos/eleicoes-2026/eleicoes-${String(i+1).padStart(2,'0')}.jpg?v=3`);
+const via=Array.from({length:18},(_,i)=>`assets/trabalhos/via-sacra/via-sacra-${String(i+1).padStart(2,'0')}.jpg?v=3`);
+const hal=Array.from({length:18},(_,i)=>`assets/trabalhos/hallel-2026/hallel-${String(i+1).padStart(2,'0')}.jpg?v=3`);
 const catalogos=[
   {titulo:'LC Joias - Campanha Dia dos Namorados',tipo:'Ensaio de fotografia',capa:lc[11],pos:'center 22%',fotos:lc},
   {titulo:'LC Joias - Campanha de Natal',tipo:'Ensaio de fotografia',capa:natal[5],pos:'center 32%',fotos:natal},
   {titulo:'Eleições 2026',tipo:'Cobertura de fotografia',capa:ele[0],pos:'center 40%',fotos:ele},
-  {titulo:'Bastidores',tipo:'Fotografia',capa:ex[2],fotos:giro(2)},
-  {titulo:'Institucional',tipo:'Vídeo',capa:ex[3],fotos:giro(3)},
+  {titulo:'Via Sacra - Planaltina DF',tipo:'Cobertura de fotografia',capa:via[0],pos:'center 45%',fotos:via},
+  {titulo:'Hallel 2026',tipo:'Cobertura de fotografia',capa:hal[0],pos:'center 45%',fotos:hal},
   {titulo:'Comercial',tipo:'Vídeo e foto',capa:ex[4],fotos:giro(4)},
 ];
 const cat=document.getElementById('catalogo');
